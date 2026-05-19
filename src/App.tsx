@@ -486,7 +486,7 @@ export default function App() {
               <Sparkles className="h-6 w-6 text-primary" />
             </motion.div>
             <h1 className="text-xl font-bold">
-              <span className="text-gradient">Meme</span> Generator
+              <span className="text-gradient">Gen MEME</span> Generator
             </h1>
           </div>
           <Badge variant="outline" className="text-[10px]">
