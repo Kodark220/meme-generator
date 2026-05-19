@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gen Community MEME Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Bebas+Neue&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="panel intro-panel">
+        <p class="eyebrow">Gen Community</p>
+        <h1>MEME generator</h1>
+        <p class="intro-copy">
+          Pick a template, write your captions, then download or share the final image.
+        </p>
+
+      <div class="upload-browser">
+          <div class="section-heading">
+            <h2>Templates</h2>
+            <span id="templateCount">0 available</span>
+          </div>
+          <div id="templateGallery" class="template-list" aria-label="Meme templates"></div>
+        </div>
+      </section>
+
+      <section class="panel controls-panel">
+        <div class="section-heading">
+          <h2>Caption Editor</h2>
+          <span id="selectedImageLabel">No image selected</span>
+        </div>
+
+        <p class="editor-help">
+          Add as many captions as you need, then drag them directly on the preview to place them.
+        </p>
+
+        <form id="captionForm" class="caption-form">
+          <div id="captionInputs" class="caption-inputs"></div>
+
+          <button id="addCaptionBtn" type="button" class="secondary-btn ghost-btn">Add caption</button>
+
+          <label class="field-group">
+            <span>Accent color</span>
+            <input id="accentColor" type="color" value="#ff6b2c" />
+          </label>
+
+          <div class="action-row">
+            <button id="downloadBtn" type="button" class="primary-btn">Download</button>
+            <button id="shareBtn" type="button" class="secondary-btn">Share</button>
+          </div>
+          <p id="shareHint" class="share-hint">
+            Share uses the device Web Share API when available. Otherwise the image downloads.
+          </p>
+        </form>
+      </section>
+
+      <section class="panel preview-panel">
+        <div class="section-heading">
+          <h2>Preview</h2>
+          <span>Live canvas render</span>
+        </div>
+        <div class="canvas-frame">
+          <div class="canvas-stage">
+            <canvas id="memeCanvas" width="1080" height="1080"></canvas>
+            <div id="captionOverlay" class="caption-overlay" aria-hidden="true"></div>
+          </div>
+        </div>
+        <p id="canvasHint" class="canvas-hint">Click a caption in the preview and drag it to move.</p>
+      </section>
+    </main>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>
