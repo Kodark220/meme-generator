@@ -383,8 +383,8 @@ export default function App() {
 
   // ─── Drag with hitbox overlay ──────────────────────────────
 
-  const handleHitboxMouseDown = useCallback(
-    (e: React.MouseEvent, captionId: string) => {
+  const handleHitboxPointerDown = useCallback(
+    (e: React.PointerEvent, captionId: string) => {
       e.preventDefault()
       const cap = captions.find((c) => c.id === captionId)
       if (!cap) return
@@ -404,7 +404,7 @@ export default function App() {
   useEffect(() => {
     if (!dragState) return
 
-    const handleMouseMove = (e: MouseEvent) => {
+    const handlePointerMove = (e: PointerEvent) => {
       const canvas = canvasRef.current
       if (!canvas) return
       const rect = canvas.getBoundingClientRect()
@@ -419,13 +419,13 @@ export default function App() {
       })
     }
 
-    const handleMouseUp = () => setDragState(null)
+    const handlePointerUp = () => setDragState(null)
 
-    window.addEventListener("mousemove", handleMouseMove)
-    window.addEventListener("mouseup", handleMouseUp)
+    window.addEventListener("pointermove", handlePointerMove)
+    window.addEventListener("pointerup", handlePointerUp)
     return () => {
-      window.removeEventListener("mousemove", handleMouseMove)
-      window.removeEventListener("mouseup", handleMouseUp)
+      window.removeEventListener("pointermove", handlePointerMove)
+      window.removeEventListener("pointerup", handlePointerUp)
     }
   }, [dragState, updateCaption])
 
@@ -587,8 +587,9 @@ export default function App() {
                                   top: `${pct(hb.top, canvasHeight)}%`,
                                   width: `${pct(hb.width, canvasWidth)}%`,
                                   height: `${pct(hb.height, canvasHeight)}%`,
+                                  touchAction: "none",
                                 }}
-                                onMouseDown={(e) => handleHitboxMouseDown(e, hb.id)}
+                                onPointerDown={(e) => handleHitboxPointerDown(e, hb.id)}
                               />
                             )
                           })}
